@@ -75,22 +75,41 @@ Compare the original modulating signal with the demodulated signal. PROCEDURE
 •	Verify the generated waveform using Tabulation and Model Waveform
 
 Program
+```
+am = 6.35;
+fm = 724;
+ac = 15.24;
+fc =  7240 ;
+fs = 72400;
+t = 0:1/fs:2/fm;
+em = am*cos(2*3.14*fm*t);
+subplot(3,1,1);
+plot(t,em);
 
+ec = ac*cos(2*3.14*fc*t);
+subplot(3,1,2);
+plot(t,ec);
+
+eam = (ac + em).*cos(2*3.14*fc*t);
+subplot(3,1,3);
+plot(t,eam);
+```
 
 
 Output Waveform
 
+<img width="1918" height="1198" alt="image" src="https://github.com/user-attachments/assets/cf4ea3df-b847-4569-bfc4-a23c149cd588" />
 
 
 
 
 TABULATION:
 
-
+<img width="4624" height="2608" alt="IMG_20260605_225829_1" src="https://github.com/user-attachments/assets/3975b90a-64ad-4ab9-9d86-82a7bcf66fb4" />
 
 Calculation
-1.	ma (Theory) = am/ac =
-2.	ma(Practical) = (Emax-Emin)/(Emax+Emin) =
+1.	ma (Theory) = am/ac = 0.4223
+2.	ma(Practical) = (Emax-Emin)/(Emax+Emin) = 0.44213
 
 
 MODEL GRAPH
